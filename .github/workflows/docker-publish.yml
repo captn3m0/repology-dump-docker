@@ -116,4 +116,4 @@ jobs:
         with:
           delete-untagged: true
           delete-orphaned-images: true
-          older-than: 95 days
+          older-than: 14 days
