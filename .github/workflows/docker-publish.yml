@@ -72,6 +72,14 @@ jobs:
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
 
+      - name: Test Docker image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          target: test
+          outputs: type=cacheonly
+          cache-from: type=gha
+
       # Build and push Docker image with Buildx (don't push on PR)
       # https://github.com/docker/build-push-action
       - name: Build and push Docker image
@@ -79,6 +87,7 @@ jobs:
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
+          target: db
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{env.REGISTRY}}/${{env.IMAGE_NAME}}:latest
           labels: ${{ steps.meta.outputs.labels }}
